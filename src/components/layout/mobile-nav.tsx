@@ -4,7 +4,7 @@ import { useCart } from "@/features/cart"
 
 export function MobileNav() {
     const cart = useCart()
-    const count = cart.data?.items.reduce((sum, item) => sum + item.quantity, 0) ?? 0
+    const count = cart.data?.items?.reduce((sum, item) => sum + item.quantity, 0) ?? 0
     const item =
         "flex min-w-14 flex-col items-center gap-0.5 rounded-md px-2 py-1 text-[11px] text-text-secondary data-[status=active]:text-primary"
 

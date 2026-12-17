@@ -10,7 +10,7 @@ export function Header() {
     const cart = useCart()
     const logout = useLogout()
     const navigate = useNavigate()
-    const count = cart.data?.items.reduce((sum, item) => sum + item.quantity, 0) ?? 0
+    const count = cart.data?.items?.reduce((sum, item) => sum + item.quantity, 0) ?? 0
 
     const onLogout = async () => {
         await logout()

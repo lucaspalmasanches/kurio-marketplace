@@ -47,7 +47,17 @@ api.interceptors.request.use(async (config) => {
 })
 
 api.interceptors.response.use(
-    (response) => response,
+    (response) => {
+        // Sem os mocks (service worker bloqueado), hosts estáticos devolvem o index.html no lugar da API.
+        // Uma resposta que não é JSON vira erro de rede, para a tela mostrar o estado de erro em vez de quebrar.
+        const contentType = String(response.headers["content-type"] ?? "")
+        if (response.status !== 204 && !contentType.includes("application/json")) {
+            return Promise.reject(
+                new ApiError(0, "NETWORK_ERROR", "Não foi possível carregar os dados da demonstração."),
+            )
+        }
+        return response
+    },
     (error: unknown) => {
         if (axios.isCancel(error)) return Promise.reject(error)
         if (!axios.isAxiosError(error) || !error.response) {

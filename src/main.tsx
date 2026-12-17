@@ -54,6 +54,9 @@ async function enableMocking() {
 setMocksReady(
   enableMocking().catch((error: unknown) => {
     console.error("[mocks] falha ao iniciar", error)
+    toast.error("Não foi possível iniciar o modo de demonstração neste navegador. Tente abrir no Chrome ou no Edge.", {
+      duration: Infinity,
+    })
   }),
 )
 
