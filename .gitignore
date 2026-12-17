@@ -9,10 +9,12 @@ lerna-debug.log*
 
 node_modules
 test-results/
+/playwright-report/
 dist
 dist-ssr
 .lighthouseci/
 *.local
+.env
 
 # Editor directories and files
 .vscode/*
