@@ -125,6 +125,9 @@ Executados em Chromium, desktop (1440px) e mobile (Pixel 7), sempre a partir de 
 - Teclado: atalho para o conteúdo, foco em erros de validação, login sem mouse, foco preso no diálogo e Escape
 - Skeletons com latência lenta e recuperação após falha de servidor
 - Detalhe com abas por teclado, avaliações e "Mais desta coleção"; lista de interesse; navegação inferior no mobile
+- Service worker bloqueado (`serviceWorkers: "block"`): sem os mocks, a demo avisa o visitante e a tela não quebra. Respostas da API que não são JSON (o `index.html` que hosts estáticos devolvem) viram erro de rede no cliente Axios.
+
+**CI:** `.github/workflows/ci.yml` roda lint, typecheck, build e a suíte funcional a cada push na `master` e em pull requests. A regressão visual fica de fora no CI, porque as baselines são de Windows (ver abaixo).
 
 **Regressão visual:** `e2e/visual.spec.ts` compara início, detalhe, carrinho e pagamento (desktop e mobile) com as baselines versionadas em `e2e/visual.spec.ts-snapshots/`. Os dados vêm do cenário padrão dos mocks; carrinho e login são criados pela API para evitar avisos na tela, e as animações são desativadas na captura. As baselines foram geradas em Windows/Chromium; em outro sistema operacional a renderização de fontes pode variar e as baselines devem ser regeneradas com `npm run test:visual:update`.
 

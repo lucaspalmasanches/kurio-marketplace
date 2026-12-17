@@ -2,6 +2,8 @@ import { defineConfig, devices } from "@playwright/test"
 
 export default defineConfig({
     testDir: "./e2e",
+    // As baselines da regressão visual foram geradas no Windows (-win32.png); o CI roda em Linux.
+    testIgnore: process.env.CI ? ["**/visual.spec.ts"] : [],
     workers: 1,
     retries: 0,
     timeout: 60_000,
